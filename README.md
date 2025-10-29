@@ -22,19 +22,26 @@ You can start editing the page by modifying `pages/index.tsx`. The page auto-upd
 
 The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+src/
+├── pages/
+│ ├── api/
+│ │ └── save.ts # Mock API endpoint to simulate saving segment data
+│ ├── components/
+│ │ ├── icons/
+│ │ │ └── minus.tsx # Custom minus icon component for schema removal
+│ │ ├── index.module.scss # Styling for Save Segment drawer (SCSS modules)
+│ │ └── save-segment.tsx # Drawer component for adding and saving segment schemas
+│ ├── constants/
+│ │ └── save-segment.ts # Contains dummy schema data and validation constants
+│ ├── utils/ # (Empty/optional) for helper functions
+│ ├── \_app.tsx # Next.js app wrapper
+│ ├── \_document.tsx # Next.js document wrapper
+│ └── index.tsx # Main page showing schemas table and Save Segment drawer
+├── styles/ # Global styles if any
+└── public/ # Public assets (images, icons, etc.)
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+### **README.txt**
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+This project is built using Next.js with TypeScript and Ant Design for the UI. It uses SCSS modules for styling and Axios for API calls. The main page (`index.tsx`) shows a table with dummy schema data and a “Save Segment” button that opens a drawer. The drawer (`save-segment.tsx`) lets you add or remove schemas, choose from preset options, and submit the data to a mock API (`/api/save`). The schema options, dummy data, and messages are stored in `constants/save-segment.ts`. A custom minus icon is used for removing schema rows. The project includes folders for `api`, `components`, `constants`, and `utils`, following a clean structure.
